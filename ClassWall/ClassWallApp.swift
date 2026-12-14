@@ -5,8 +5,8 @@ import FirebaseCore
 struct ClassWallApp: App {
     // init: se ejecuta una sola vez, al abrir la app.
     init() {
-        // Conecta la app con Firebase usando GoogleService-Info.plist
-        FirebaseApp.configure()
+        // TODO 1: conecta la app con Firebase.
+        // Llama a FirebaseApp.configure() (lee GoogleService-Info.plist).
     }
 
     var body: some Scene {

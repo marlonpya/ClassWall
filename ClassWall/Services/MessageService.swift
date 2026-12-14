@@ -17,25 +17,25 @@ struct MessageService {
     // Devuelve el "listener": hay que quitarlo con remove() cuando ya no se usa.
     func listen(onChange: @escaping ([Message]) -> Void,
                 onError: @escaping (Error) -> Void) -> ListenerRegistration? {
-        messages
-            .order(by: "createdAt", descending: true)   // los más nuevos primero
-            .limit(to: 50)                              // solo los últimos 50
-            .addSnapshotListener { snapshot, error in
-                if let error {
-                    onError(error)
-                    return
-                }
-                // Cada documento se convierte en Message gracias a Codable
-                let list = snapshot?.documents.compactMap { document in
-                    try? document.data(as: Message.self)
-                } ?? []
-                onChange(list)
-            }
+        // TODO 3: escucha la colección en tiempo real.
+        //   messages
+        //     .order(by: "createdAt", descending: true)
+        //     .limit(to: 50)
+        //     .addSnapshotListener { snapshot, error in
+        //         si hay error -> onError(error) y return
+        //         convierte cada documento con try? document.data(as: Message.self)
+        //         llama a onChange(lista)
+        //     }
+        // Por ahora mostramos datos de ejemplo y no hay listener:
+        onChange(SampleMessages.all)
+        return nil
     }
 
     // Agrega un documento nuevo a la colección.
     // Firestore lo envía cuando hay internet (y lo guarda en caché si no la hay).
     func send(_ message: Message) throws {
-        _ = try messages.addDocument(from: message)
+        // TODO 4: agrega el documento a la colección.
+        //   _ = try messages.addDocument(from: message)
+        print("Falta enviar:", message.text)
     }
 }

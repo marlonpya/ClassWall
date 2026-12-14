@@ -4,10 +4,11 @@ import FirebaseFirestore
 // Un mensaje de la pizarra.
 // Codable: Firestore lo convierte en documento (al enviar) y de vuelta en struct (al leer),
 // igual que JSONDecoder en la clase 9.
-struct Message: Identifiable, Codable {
-    // @DocumentID: Firestore pone aquí el id del documento al leerlo.
-    // Al enviar un mensaje nuevo es nil: Firestore genera el id.
-    @DocumentID var id: String?
+// TODO 2: haz que Message sea Codable y que el id lo ponga Firestore.
+//   - Agrega Codable a la lista de protocolos.
+//   - Cambia la línea del id por:  @DocumentID var id: String?
+struct Message: Identifiable {
+    var id: String? = UUID().uuidString
     let author: String
     let text: String
     let createdAt: Date

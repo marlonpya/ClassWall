@@ -35,7 +35,8 @@ final class WallViewModel {
 
     // Deja de escuchar: evita gastar datos cuando la pantalla no se ve.
     func stopListening() {
-        listener?.remove()
+        // TODO 5: quita el listener para dejar de recibir cambios.
+        //   listener?.remove()
         listener = nil
     }
 
