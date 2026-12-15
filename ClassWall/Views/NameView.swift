@@ -18,7 +18,8 @@ struct NameView: View {
                 .textFieldStyle(.roundedBorder)
                 .textInputAutocapitalization(.words)
             Button("Entrar") {
-                authorName = name.trimmingCharacters(in: .whitespaces)
+                // Máximo 40 caracteres: lo mismo que exigen las reglas de Firestore
+                authorName = String(name.trimmingCharacters(in: .whitespaces).prefix(40))
             }
             .buttonStyle(.borderedProminent)
             .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
