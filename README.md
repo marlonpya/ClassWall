@@ -26,7 +26,7 @@ En el aula se corta el internet, así que **prepara todo en casa**:
    git clone https://github.com/marlonpya/ClassWall.git
    ```
 2. Abre `ClassWall.xcodeproj` en Xcode 16 o superior.
-3. Espera a que Xcode descargue el paquete **firebase-ios-sdk** (barra de estado: *Resolving Package Graph* / *Fetching*). Es grande y tarda varios minutos la primera vez.
+3. Espera a que Xcode descargue el paquete **firebase-ios-sdk** (versión fija **11.15.0**) (barra de estado: *Resolving Package Graph* / *Fetching*). Es grande y tarda varios minutos la primera vez.
 4. Compila con **⌘B** hasta ver *Build Succeeded*.
 5. Ejecuta en un simulador iPhone (⌘R). Con una cuenta Apple gratuita basta.
 
